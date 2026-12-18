@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba de primera capa — gratis · Nozzly Print</title>
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="description" content="Archivo gratis para diagnosticar la primera capa de tu impresora 3D: nueve cuadros repartidos por la cama y cómo leer lo que salga.">
+<meta property="og:title" content="Prueba de primera capa — gratis">
+<meta property="og:description" content="Nueve cuadros, una capa. Te dice si el problema es la placa, la boquilla, la nivelación o el filamento.">
+<meta property="og:url" content="https://getnozzly.com/primera-capa.html">
+<meta property="og:type" content="website">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#14403a;background:#fff;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(165deg,#1FA67E,#0C5B45);color:#fff;padding:40px 0 38px;text-align:center}
+  header .marca{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:22px}
+  header .marca img{width:46px;height:46px;border-radius:11px}
+  header .marca b{font-size:19px;letter-spacing:-.2px}
+  header h1{font-size:27px;line-height:1.25;margin-bottom:10px}
+  header p{opacity:.92;font-size:15.5px;max-width:540px;margin:0 auto}
+  .descargar{display:inline-block;margin-top:22px;background:#F0BC1E;color:#0B3D30;text-decoration:none;
+             font-weight:800;font-size:16px;padding:15px 30px;border-radius:14px;
+             box-shadow:0 12px 30px rgba(240,188,30,.3)}
+  .descargar small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:2px}
+  section{padding:38px 0}
+  section h2{font-size:22px;color:#0C5B45;margin-bottom:12px}
+  section h3{font-size:16px;color:#0C5B45;margin:24px 0 6px}
+  p.lead{color:#5a6b66;margin-bottom:18px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e0efe9;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:#7b8a95}
+  td:first-child{font-weight:700;width:42%}
+  ol,ul{padding-left:22px} li{margin-bottom:8px}
+  .tip{background:#fff8e4;border:1px solid #f2dfa4;border-radius:14px;padding:15px 18px;
+       font-size:14.5px;margin-top:20px}
+  .tip b{color:#8a6a08}
+  .ojo{background:#f4faf8;border:1px solid #e0efe9;border-left:4px solid #1FA67E;border-radius:12px;
+       padding:15px 18px;font-size:14.5px;margin-top:20px}
+  .cierre{text-align:center;padding:6px 0 44px}
+  .app{background:#f4faf8;border-top:1px solid #e0efe9;padding:40px 0;text-align:center}
+  .app h2{font-size:20px}
+  .app p{font-size:15px;color:#5a6b66;max-width:520px;margin:8px auto 18px}
+  .app a{display:inline-block;background:#0C5B45;color:#fff;text-decoration:none;font-weight:700;
+         font-size:15px;padding:13px 26px;border-radius:12px}
+  footer{background:#0b3d30;color:#cdeee3;padding:26px 0;font-size:13.5px;text-align:center}
+  footer a{color:#cdeee3;margin:0 8px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="marca"><img src="icon.png" alt=""><b>Nozzly Print</b></div>
+  <h1>Prueba de primera capa</h1>
+  <p>Nueve cuadros, una sola capa, repartidos por toda la cama. En veinte minutos
+     sabes si el problema es la placa, la boquilla, la nivelación o el filamento.</p>
+  <a class="descargar" href="prueba-primera-capa-nozzly.zip" download>
+    Descargar gratis
+    <small>archivo .3mf · 24 KB · sin registro</small>
+  </a>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Por qué sirve</h2>
+  <p class="lead">Cuando la primera capa sale fea, lo normal es empezar a cambiar
+     cosas a ciegas: subes temperatura, bajas el Z, lavas la placa, calibras. Y si
+     mejora, no sabes cuál de las cuatro fue.</p>
+  <p>Esta prueba separa el problema por zonas. Nueve cuadros de 3 × 3 cm en las
+     esquinas, los lados y el centro. Lo que importa no es que salgan bonitos,
+     sino <b>dónde</b> salen mal: eso es lo que te dice la causa.</p>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAIwCAIAAAAXk8Y4AAAJa0lEQVR42u3dMY7iSACG0QL5BjjhAmSkBD6BbzmHmIQTEJCScQE2gIwAIYIJLI1avb3SCheuctV7USezzdbv5cMWml3cn48AAKktHQEAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSACVoPv0LjueTUwYow26z/dw/fPGh/4W5DgEoU+IgSRGALKUP0o81+ugtHgDT+PQ7fMwgfXutOgRQQ5livdtHC9LX1ydFAFVlKcrb/jLPlwVA5r6+20f59kCEO6S/r0OKAGq+VRpZgWWs1wGAMiULkid1AMR6dreM/moAqLlJCYLkYR0AEesQ4Q7J7REA41vgb/sGIAtvBsnzOgDiNmLsHZLndQBEKYJHdgBkQZAAECQAECQABAkABAkAQQIAQQJAkABAkAAQJAAQJAAECQAECQBBAgBBAkCQAECQAChCM5cX2vadtaZx3R9sbWtb29odkqu29tO2ta2p9rSbuZxjs165pKbxutzavkvyecrWtqa8rcu5Q3LVJviQsl4l+Txla1tT3tblBMlVW8+1a2tbo0m+ZQeAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEAIIEgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACFIy1/0hhPC63Ow0seHMh/O3ta1tbWtBcu3WddXa2tbUXKMQwuL+fLzxx47n0/DDbrOd4FW2fed6mv79Iglb25pZbz2mDkvnSFanbWtbU+1pN04TW2NrcuBbdgAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIACBIAOSimcsLbfvOWtO47g+2trWtbe0OyVVb+2nb2tZUe9rNXM6xWa9cUtN4XW5t3yX5PGVrW1Pe1uXcIblqE3xIWa+SfJ6yta0pb+tyguSqrefatbWt0STfsgNAkABAkAAQJAAQJAAECQAECQBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECQJAAQJAAECQAECQABAkABAkAQQIAQQJAkABAkAAQJAAQJAAECQAECQBBAgBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECQJAAQJAAECQAECQABAkABAkAQQIAQQJAkABAkAAQJAAQJAAECQAECQBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECAEECQJAAQJAAECQAECQABAkABAkAQQIAQQJAkABAkAAQJAAQJAAECQAECQBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECQJAAQJAAECQAECQABAkABAkABAkAQQIAQQJAkABAkAAQJAAQJAAECQAECQBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECQJAAQJAAECQAECQABCmZ6/4QQnhdbnaa2HDmw/nb2ta2trUguXbrumptbWtqrlEIYXF/Pt74Y8fzafhht9lO8CrbvnM9Tf9+kYStbc2stx5Th6VzJKvTtrWtqfa0G6eJrbE1OfAtOwAECQAECQBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECQJAAQJAAECQAECQABAkABAkAQQIAQQJAkABAkAAQJAAQJAAECQAECQBBAgBBAkCQAECQABAkABAkABAkAHLRzOWFtn1nrWlc9wdb29rWtnaH5Kqt/bRtbWuqPe1mLufYrFcuqWm8Lre275J8nrK1rSlv63LukFy1CT6krFdJPk/Z2taUt3U5QXLV1nPt2trWaJJv2QEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABgCABIEgAIEgACBIACBIAggQAggSAIAGAIAEgSAAgSAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCCldd0fLAQgSJoEgCB98c+v33YCECRNAkCQNAlAkDQJAEHSJABB0iQABEmTAARJkwAQJE0CEKRZv3pNAhAkTQJAkDQJQJA0CQBB0iQAQdIkAARJkwAESZMAECRNAhAkTQJAkDQJQJA0CQBB0iQAQdIkAARJkwAEqZ5/VU0CECRNAkCQNAlAkDQJAEHSJABB0qSZe11uIYTr/jDZbxx+1/B7sTVlbC1ImjTXq9b7lK2puUYhhMX9+Xjjjx3Pp+GH3WY7953avnOx/vh+YQ5b29rWU9ZhaaTMPzLUdiDmsDXVnnZjJ/9hmANbkwN3SAAIEgAIEgCCBACCBIAgAYAgASBIACBIAAgSAAgSAIIEAIIEgCABgCABIEgAIEgACBIA5BKk4/nkEAEYX4Q3g7TbbB09ABEb4ZEdAFmIECRP7QAY34L3g+SpHQAR6xDnkZ2bJAC3R8nukL5lUJMA1GjMw7Oxd0ge3AEQpQiL+/ORTx4BqPDeKM4d0r9fh2d3AGqU7A7pxxS5VQIoPkUR3+1jBum/bo+UCaC8DkV/h48cpOCRHUA14t5vxA+SLAFIUUZBUiYAHcorSADwf/jbvgEQJAAQJAAECQAECQBBAgBBAkCQAECQABAkABAkAAQJAAQJAEECAEECQJAAYKw/z3GULtufRJ4AAAAASUVORK5CYII=" alt="Los nueve cuadros de la prueba vistos desde arriba"
+       style="width:100%;max-width:340px;display:block;margin:22px auto;border-radius:16px;border:1px solid #e0efe9">
+  <p style="margin-top:12px">Uno de los cuadros tiene una esquina cortada. Es para
+     que sepas cómo estaba orientada la pieza cuando la despegues y no confundas
+     el frente con la parte de atrás.</p>
+</div></section>
+
+<section style="background:#f4faf8"><div class="wrap">
+  <h2>Cómo imprimirlo</h2>
+  <ul>
+    <li><b>Con tu filamento y tu placa de siempre.</b> Si cambias de material para
+        la prueba, no estás midiendo lo que te está fallando.</li>
+    <li>Sin soportes, sin balsa y sin borde.</li>
+    <li>Una sola capa. El archivo ya trae esa altura; no lo escales.</li>
+    <li>Ocupa 220 × 220 mm. Para camas de 256 × 256.</li>
+  </ul>
+  <div class="tip"><b>No laves la placa antes de la primera prueba.</b> Si la lavas
+     y luego imprimes, y sale bien, nunca vas a saber si era la placa o fue
+     casualidad. Primero prueba, luego lavas, luego vuelves a probar.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cómo leer lo que salga</h2>
+  <p class="lead">Despega los nueve, ponlos en la mesa en la misma posición que
+     tenían en la cama, y mira desde arriba con luz de lado.</p>
+  <table>
+    <tr><th>Lo que ves</th><th>Lo que significa</th></tr>
+    <tr><td>Los 9 parejos y lisos</td><td>Fue esa impresión, no la máquina.</td></tr>
+    <tr><td>Mal solo de un lado o en una esquina</td><td>Nivelación.</td></tr>
+    <tr><td>Los 9 con líneas separadas o que se despegan</td><td>Boquilla alta, cama sucia o poca temperatura.</td></tr>
+    <tr><td>Los 9 aplastados o con surcos</td><td>Boquilla baja.</td></tr>
+    <tr><td>Huecos al azar</td><td>Boquilla tapada o filamento húmedo.</td></tr>
+    <tr><td>Mal siempre en el mismo punto</td><td>Algo en la placa: grasa o un rayón.</td></tr>
+  </table>
+
+  <h3>La prueba del dedo</h3>
+  <p>Las fotos engañan: mucho de lo que parece defecto es reflejo de la luz. Pasa
+     la yema sobre un cuadro que se vea mal y sobre uno bueno.</p>
+  <ul style="margin-top:10px">
+    <li><b>Se sienten crestas</b> → la boquilla va baja y está embarrando material.</li>
+    <li><b>Se siente liso igual que el bueno</b> → era brillo nada más. No tienes problema.</li>
+    <li><b>Se sienten surcos</b> → falta material.</li>
+  </ul>
+</div></section>
+
+<section style="background:#f4faf8"><div class="wrap">
+  <h2>Qué hacer, en este orden</h2>
+  <ol>
+    <li><b>Lava la placa con agua tibia y jabón.</b> Es la causa más común y la más
+        barata de descartar. Sécala sin tocar la superficie con los dedos.</li>
+    <li><b>Limpia la punta de la boquilla</b>, en caliente, a la temperatura del
+        filamento. Pasadas suaves de lado a lado, sin tallar, y solo el metal: nada
+        de tocar el cableado ni la funda de silicón.</li>
+    <li><b>Corre la calibración completa</b> desde la pantalla de tu impresora.</li>
+    <li><b>Repite esta prueba</b>, con el mismo filamento y la misma placa.</li>
+  </ol>
+
+  <h3>Sobre los cepillos</h3>
+  <p>En los kits de tres vienen uno negro, uno plateado y uno dorado, y solo uno
+     sirve para esto:</p>
+  <ul style="margin-top:10px">
+    <li><b>Dorado, de latón: este.</b> El latón es más blando que la boquilla, así
+        que quita el plástico sin rayarla.</li>
+    <li><b>Plateado, de acero: no.</b> Es más duro que la boquilla y la raya.</li>
+    <li><b>Negro, de nylon: no en caliente.</b> Se derrite. Solo para polvo y restos
+        fríos.</li>
+  </ul>
+  <div class="tip"><b>Truco:</b> acerca un imán al cepillo dorado. Si se pega, es
+     acero con baño de latón y hay que usarlo todavía más suave.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cómo leer la segunda prueba</h2>
+  <table>
+    <tr><td>Sale pareja</td><td>Resuelto. Era la placa o la boquilla.</td></tr>
+    <tr><td>Fallan los mismos cuadros</td><td>Es la placa o la cama en esa zona. Prueba girando la placa 180° o con otra placa.</td></tr>
+    <tr><td>Fallan cuadros distintos</td><td>Es el filamento (humedad) o el flujo.</td></tr>
+  </table>
+  <div class="ojo">Girar la placa 180° es la prueba más barata que existe para
+     separar "la placa tiene algo" de "la cama está mal en esa zona". Si el defecto
+     se mueve con la placa, es la placa. Si se queda en el mismo lugar de la cama,
+     es la cama.</div>
+</div></section>
+
+<section style="background:#f4faf8"><div class="wrap">
+  <h2>Si después de todo eso sigue igual</h2>
+  <p class="lead">Hay un punto donde deja de ser limpieza y toca abrir. Antes de
+     llegar ahí, agota lo de arriba: es más común de lo que parece.</p>
+  <p>En algunas máquinas el cabezal mide la altura de la cama tocándola con la
+     propia boquilla. Si esa medición sale mal, la primera capa sale mal, por
+     limpio que esté todo lo demás. Y los tornillos que sujetan ese conjunto se
+     pueden aflojar con el uso y el calor, lo cual falsea la medición.</p>
+  <div class="tip"><b>Si te metes ahí:</b> impresora apagada y boquilla fría.
+     Aprieta firme pero sin pasarte, que esos tornillos se barren con facilidad. Y
+     vuelve a calibrar después de armar, siempre. Si notas que se te vuelven a
+     aflojar con el tiempo, revísalos cada cierto número de impresiones.</div>
+  <div class="ojo">Busca el procedimiento exacto en la documentación de tu propia
+     impresora antes de desarmar nada. Cada modelo es distinto y esto no pretende
+     sustituir su manual.</div>
+</div></section>
+
+<div class="cierre">
+  <a class="descargar" href="prueba-primera-capa-nozzly.zip" download>
+    Descargar gratis
+    <small>archivo .3mf · 24 KB · sin registro</small>
+  </a>
+</div>
+
+<div class="app"><div class="wrap">
+  <h2>¿Vendes lo que imprimes?</h2>
+  <p>Nozzly te dice cuánto cobrar de verdad por cada pieza: filamento, luz, el
+     tiempo de tu máquina y tu ganancia. Y abre tus .3mf y .stl en el teléfono.</p>
+  <a href="index.html">Conocer Nozzly · gratis</a>
+</div></div>
+
+<footer><div class="wrap">
+  <a href="index.html">Nozzly</a><a href="modelos.html">Modelos gratis</a><a href="catalogo.html">Catálogo</a><br>
+  <span style="opacity:.6">© 2026 Nozzly Print</span>
+</div></footer>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "0f1f49897f4947279258830b4e15724a"}'></script>
+</body>
+</html>
